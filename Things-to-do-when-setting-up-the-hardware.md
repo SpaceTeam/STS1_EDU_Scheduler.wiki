@@ -4,6 +4,12 @@ In order for the UART to work, the serial console needs to be disabled. To do it
 
 `sudo raspi-config` -> `Interface...` -> `Serial` -> login shell via serial? `No` -> Enable UART hardware? `Yes`
 
+## Remapping UART pins
+As the EDU uses different pins for UART than the default ones, they need to be remapped. To do this, edit the `/boot/config.txt` file. Add the following line and reboot.
+```
+dtoverlay=uart0,txd0_pin=32,rxd0_pin=33,pin_func=7
+```
+
 ## Pinout
 <table>
   <tr>
