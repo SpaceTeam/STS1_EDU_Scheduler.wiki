@@ -1,7 +1,9 @@
 ## Running software tests
-To test the command handling without the UART stuff, use `cargo test --features mock`.
+To test the command handling without the UART stuff, use `make sw_test`.
 
-This "mocks" the hardware and uses the testing framework.
+This "mocks" the hardware and uses the testing framework. There is `tests/software_tests` where only the main loop of the scheduler is tested and the data packets are specified.
+
+In `tests/simulation` the scheduler is actually run and a serial port is simulated with `socat`.
 
 ## Setting up the logic analyzer
 Install WaveForms on your laptop ([digilent.com](https://digilent.com/shop/software/digilent-waveforms/download))
